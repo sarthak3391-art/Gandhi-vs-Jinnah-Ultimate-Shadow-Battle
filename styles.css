@@ -1,0 +1,92 @@
+:root{
+  --bg1:#0b1020;
+  --bg2:#1a2b4a;
+  --hud:#0f1724;
+  --accent:#ffd166;
+  --accent2:#06d6a0;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Inter,Segoe UI,Roboto,system-ui,Arial;
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  color: #e6eef7;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#game{
+  width:960px;
+  height:540px;
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(255,255,255,0.02), transparent 10%),
+    linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%),
+    #071228;
+  border-radius:12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.02);
+}
+
+/* HUD */
+#ui{
+  position: absolute;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:960px;
+  pointer-events:none;
+}
+.hud{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  pointer-events:none;
+}
+.player{width:280px; display:flex; flex-direction:column; gap:6px}
+.player .name{font-weight:700; letter-spacing:0.6px; font-size:14px}
+.bar{background:rgba(255,255,255,0.06); border-radius:8px; height:16px; overflow:hidden}
+.health{height:100%; width:100%; background:linear-gradient(90deg,var(--accent),#ff9248); transition:width 0.15s linear}
+
+.center{text-align:center; flex:1}
+#message{font-size:13px; color:#cfe8ff; opacity:0.9}
+
+.controls{
+  position: absolute;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#b6cbe6;
+  font-size:12px;
+  background:rgba(0,0,0,0.18);
+  padding:6px 10px;
+  border-radius:8px;
+  pointer-events:none;
+}
+
+/* overlay */
+#overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:linear-gradient(rgba(2,6,23,0.6), rgba(2,6,23,0.6));
+  gap:16px;
+  z-index:30;
+}
+#overlay.hidden{display:none}
+#result{font-size:34px; font-weight:800; color:var(--accent)}
+#restart{
+  background:transparent;
+  border:2px solid rgba(255,255,255,0.12);
+  color:#dfeffd;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+#restart:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.5)}
